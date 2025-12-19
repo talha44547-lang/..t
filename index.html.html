@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AR Art – Interactive Caravaggio</title>
+
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+<script>
+AFRAME.registerComponent('toggle-animation', {
+  init: function () {
+    let playing = true;
+    this.el.addEventListener('click', () => {
+      playing = !playing;
+      this.el.setAttribute('animation', 'enabled', playing);
+      this.el.setAttribute('animation__pulse', 'enabled', playing);
+      this.el.setAttribute('animation__float', 'enabled', playing);
+    });
+  }
+});
+</script>
+
+</head>
+
+<body style="margin:0; overflow:hidden;">
+
+<a-scene
+  mindar-image="imageTargetSrc: targets.mind;"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false">
+
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+  <a-entity mindar-image-target="targetIndex: 0">
+
+    <!-- ANA GÖRSEL -->
+    <a-plane
+      src="caravaggio.png"
+      position="0 0 0"
+      width="1.6"
+      height="1"
+      material="transparent:true"
+      toggle-animation
+
+      animation="property: rotation; to: 0 360 0; dur: 10000; loop: true; easing: linear"
+      animation__pulse="property: material.opacity; to: 0.7; dir: alternate; dur: 1800; loop: true"
+      animation__float="property: position; to: 0 0.03 0; dir: alternate; dur: 2200; loop: true">
+    </a-plane>
+
+  </a-entity>
+
+</a-scene>
+
+</body>
+</html>
